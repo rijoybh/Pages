@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — JobBoard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Job<span>Board</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Job Listings</a>
+      <a href="contact.html" class="active">Contact Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#register-modal" class="btn btn-outline" id="open-register">Post a Job</a>
+      <a href="#login-modal" class="btn btn-primary" id="open-login">Login</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="jobs.html">Job Listings</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="#register-modal" id="mob-register">Post a Job</a>
+    <a href="#login-modal" id="mob-login">Login</a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <h1>Contact Us</h1>
+    <p>Have questions? We're here to help — reach out any time.</p>
+  </section>
+
+  <!-- CONTACT LAYOUT -->
+  <main class="contact-layout">
+    <!-- CONTACT FORM -->
+    <div class="contact-form-wrap">
+      <h2>Send Us a Message</h2>
+      <p>Whether you're a job seeker or an employer, fill in the form below and we'll respond within one business day.</p>
+
+      <form id="contact-form" onsubmit="handleContact(event)" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contact-name">Full Name <span class="req">*</span></label>
+            <input type="text" id="contact-name" placeholder="Jane Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="contact-email" placeholder="jane@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-subject">Subject <span class="req">*</span></label>
+          <select id="contact-subject" required>
+            <option value="">Select a topic…</option>
+            <option value="job-seeker">I'm a Job Seeker</option>
+            <option value="employer">I'm an Employer</option>
+            <option value="report">Report a Listing</option>
+            <option value="technical">Technical Issue</option>
+            <option value="billing">Billing &amp; Payments</option>
+            <option value="partnership">Partnership Inquiry</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-company">Company (optional)</label>
+          <input type="text" id="contact-company" placeholder="Your company name" />
+        </div>
+
+        <div class="form-group">
+          <label for="contact-message">Message <span class="req">*</span></label>
+          <textarea id="contact-message" rows="6" placeholder="Tell us how we can help…" required></textarea>
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="contact-privacy" required />
+          <label for="contact-privacy">I agree to the <a href="#">Privacy Policy</a> and consent to being contacted regarding my inquiry.</label>
+        </div>
+
+        <div class="form-error" id="contact-error"></div>
+        <div class="form-success" id="contact-success"></div>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="contact-submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- SIDEBAR INFO -->
+    <div class="contact-info">
+      <div class="info-card">
+        <div class="info-icon">&#128205;</div>
+        <h3>Our Office</h3>
+        <p>JobBoard HQ<br />123 Talent Avenue, Suite 400<br />San Francisco, CA 94105</p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">&#9993;</div>
+        <h3>Email</h3>
+        <p><a href="mailto:hello@jobboard.io">hello@jobboard.io</a><br />
+        <a href="mailto:employers@jobboard.io">employers@jobboard.io</a></p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">&#128222;</div>
+        <h3>Phone</h3>
+        <p>+1 (415) 555-0192<br />Mon – Fri, 9 am – 6 pm PT</p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">&#128337;</div>
+        <h3>Response Time</h3>
+        <p>We typically reply within<br /><strong>1 business day</strong>.</p>
+      </div>
+
+      <!-- SOCIAL -->
+      <div class="social-links">
+        <h3>Follow Us</h3>
+        <div class="social-row">
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-btn" aria-label="Twitter">&#120143;</a>
+          <a href="#" class="social-btn" aria-label="Facebook">f</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="section-header">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-grid">
+      <details class="faq-item">
+        <summary>How do I post a job listing?</summary>
+        <p>Register with your business email, log in to your employer dashboard, and click "Post a Job." Listings go live immediately after submission.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why do I need a business email to post jobs?</summary>
+        <p>We require a verified business email (not gmail, yahoo, etc.) to ensure all listings come from legitimate companies and keep job seekers safe.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is it free to post a job?</summary>
+        <p>Yes — your first job listing is completely free. Premium plans with boosted visibility are available for high-volume hiring teams.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I apply for a job?</summary>
+        <p>Browse our job listings, click any role to read the full description, and hit the "Apply Now" button to submit your application directly to the employer.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I report an inappropriate listing?</summary>
+        <p>Use the contact form above and select "Report a Listing." Include the job title and company name, and our moderation team will review it within 24 hours.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I edit or remove my job listing?</summary>
+        <p>Yes. Log in to your employer account, go to "My Listings," and you'll find options to edit or unpublish any of your active roles.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal">
+      <button class="modal-close" data-close="login-modal">&times;</button>
+      <h2>Employer Login</h2>
+      <p class="modal-sub">Access your company dashboard</p>
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-email">Business Email</label>
+          <input type="email" id="login-email" placeholder="you@company.com" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <div class="form-error" id="login-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Login</button>
+      </form>
+      <p class="modal-switch">No account? <a href="#" class="switch-modal" data-from="login-modal" data-to="register-modal">Register here</a></p>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div class="modal-overlay" id="register-modal">
+    <div class="modal">
+      <button class="modal-close" data-close="register-modal">&times;</button>
+      <h2>Create Company Account</h2>
+      <p class="modal-sub">A business email is required to post jobs</p>
+      <form id="register-form" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="reg-company">Company Name</label>
+          <input type="text" id="reg-company" placeholder="Acme Corp" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Business Email</label>
+          <input type="email" id="reg-email" placeholder="you@company.com" required />
+          <span class="field-hint">Free email providers are not accepted.</span>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="Min. 8 characters" minlength="8" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password2">Confirm Password</label>
+          <input type="password" id="reg-password2" placeholder="Repeat password" required />
+        </div>
+        <div class="form-error" id="register-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+      <p class="modal-switch">Already have an account? <a href="#" class="switch-modal" data-from="register-modal" data-to="login-modal">Login</a></p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Job<span>Board</span></a>
+        <p>Connecting talent with opportunity since 2024.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Site</h4>
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Employers</h4>
+        <a href="#register-modal" id="footer-register">Post a Job</a>
+        <a href="#login-modal" id="footer-login">Login</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2024 JobBoard. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

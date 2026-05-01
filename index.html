@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobBoard — Find Your Next Role</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Job<span>Board</span></a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="jobs.html">Job Listings</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#register-modal" class="btn btn-outline" id="open-register">Post a Job</a>
+      <a href="#login-modal" class="btn btn-primary" id="open-login">Login</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="jobs.html">Job Listings</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="#register-modal" id="mob-register">Post a Job</a>
+    <a href="#login-modal" id="mob-login">Login</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Find Your Dream Job<br /><span>or Hire Top Talent</span></h1>
+      <p>Connecting ambitious professionals with companies that value great work. Browse thousands of vetted listings or post your next opening in minutes.</p>
+      <div class="hero-search">
+        <input type="text" id="hero-search-input" placeholder="Job title, keyword, or company…" />
+        <button class="btn btn-primary" onclick="searchJobs()">Search Jobs</button>
+      </div>
+      <div class="hero-tags">
+        <span>Popular:</span>
+        <a href="jobs.html?q=engineering">Engineering</a>
+        <a href="jobs.html?q=design">Design</a>
+        <a href="jobs.html?q=marketing">Marketing</a>
+        <a href="jobs.html?q=remote">Remote</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-card">
+        <span class="stat-number" id="jobs-count">1,240+</span>
+        <span class="stat-label">Active Jobs</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">850+</span>
+        <span class="stat-label">Companies</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">98K+</span>
+        <span class="stat-label">Job Seekers</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CATEGORIES -->
+  <section class="categories">
+    <div class="section-header">
+      <h2>Browse by Category</h2>
+      <p>Explore roles across every industry</p>
+    </div>
+    <div class="category-grid">
+      <a href="jobs.html?q=engineering" class="category-card">
+        <div class="cat-icon">&#128187;</div>
+        <h3>Engineering</h3>
+        <span>342 jobs</span>
+      </a>
+      <a href="jobs.html?q=design" class="category-card">
+        <div class="cat-icon">&#127912;</div>
+        <h3>Design</h3>
+        <span>198 jobs</span>
+      </a>
+      <a href="jobs.html?q=marketing" class="category-card">
+        <div class="cat-icon">&#128202;</div>
+        <h3>Marketing</h3>
+        <span>215 jobs</span>
+      </a>
+      <a href="jobs.html?q=finance" class="category-card">
+        <div class="cat-icon">&#128176;</div>
+        <h3>Finance</h3>
+        <span>163 jobs</span>
+      </a>
+      <a href="jobs.html?q=sales" class="category-card">
+        <div class="cat-icon">&#129309;</div>
+        <h3>Sales</h3>
+        <span>287 jobs</span>
+      </a>
+      <a href="jobs.html?q=hr" class="category-card">
+        <div class="cat-icon">&#128106;</div>
+        <h3>Human Resources</h3>
+        <span>94 jobs</span>
+      </a>
+      <a href="jobs.html?q=operations" class="category-card">
+        <div class="cat-icon">&#9881;</div>
+        <h3>Operations</h3>
+        <span>141 jobs</span>
+      </a>
+      <a href="jobs.html?q=remote" class="category-card highlight">
+        <div class="cat-icon">&#127968;</div>
+        <h3>Remote Only</h3>
+        <span>536 jobs</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURED JOBS -->
+  <section class="featured-jobs">
+    <div class="section-header">
+      <h2>Featured Listings</h2>
+      <a href="jobs.html" class="view-all">View All Jobs &rarr;</a>
+    </div>
+    <div class="job-cards" id="featured-jobs-container"></div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-it-works">
+    <div class="section-header">
+      <h2>How It Works</h2>
+      <p>Get hired or hire in three simple steps</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Create Your Account</h3>
+        <p>Companies register with a verified business email. Job seekers sign up for free in under a minute.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Post or Browse</h3>
+        <p>Employers publish detailed listings instantly. Seekers filter by role, location, and salary.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Connect &amp; Hire</h3>
+        <p>Candidates apply directly. Companies review applications and reach out to the best fits.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Ready to post your first job?</h2>
+      <p>Join 850+ companies already hiring on JobBoard. Business email required to keep listings trusted.</p>
+      <a href="#register-modal" class="btn btn-white btn-lg" id="cta-register">Get Started Free</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Job<span>Board</span></a>
+        <p>Connecting talent with opportunity since 2024.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Site</h4>
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Employers</h4>
+        <a href="#register-modal" id="footer-register">Post a Job</a>
+        <a href="#login-modal" id="footer-login">Login</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2024 JobBoard. All rights reserved.</p>
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal">
+      <button class="modal-close" data-close="login-modal">&times;</button>
+      <h2>Employer Login</h2>
+      <p class="modal-sub">Access your company dashboard</p>
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-email">Business Email</label>
+          <input type="email" id="login-email" placeholder="you@company.com" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <div class="form-error" id="login-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Login</button>
+      </form>
+      <p class="modal-switch">No account? <a href="#register-modal" class="switch-modal" data-from="login-modal" data-to="register-modal">Register here</a></p>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div class="modal-overlay" id="register-modal">
+    <div class="modal">
+      <button class="modal-close" data-close="register-modal">&times;</button>
+      <h2>Create Company Account</h2>
+      <p class="modal-sub">A business email is required to post jobs</p>
+      <form id="register-form" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="reg-company">Company Name</label>
+          <input type="text" id="reg-company" placeholder="Acme Corp" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Business Email</label>
+          <input type="email" id="reg-email" placeholder="you@company.com" required />
+          <span class="field-hint">Free email providers (gmail, yahoo, hotmail…) are not accepted.</span>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="Min. 8 characters" minlength="8" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password2">Confirm Password</label>
+          <input type="password" id="reg-password2" placeholder="Repeat password" required />
+        </div>
+        <div class="form-error" id="register-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+      <p class="modal-switch">Already have an account? <a href="#login-modal" class="switch-modal" data-from="register-modal" data-to="login-modal">Login</a></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function searchJobs() {
+      const q = document.getElementById('hero-search-input').value.trim();
+      if (q) window.location.href = 'jobs.html?q=' + encodeURIComponent(q);
+      else window.location.href = 'jobs.html';
+    }
+    document.getElementById('hero-search-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') searchJobs();
+    });
+    renderFeaturedJobs();
+  </script>
+</body>
+</html>
