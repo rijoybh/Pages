@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Listings — JobBoard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Job<span>Board</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html" class="active">Job Listings</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#register-modal" class="btn btn-outline" id="open-register">Post a Job</a>
+      <a href="#login-modal" class="btn btn-primary" id="open-login">Login</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="jobs.html">Job Listings</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="#register-modal" id="mob-register">Post a Job</a>
+    <a href="#login-modal" id="mob-login">Login</a>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <section class="page-hero">
+    <h1>Job Listings</h1>
+    <p>Explore opportunities from verified companies worldwide</p>
+  </section>
+
+  <!-- LISTINGS LAYOUT -->
+  <main class="listings-layout">
+    <!-- FILTERS SIDEBAR -->
+    <aside class="filters-sidebar">
+      <h3>Filter Jobs</h3>
+
+      <div class="filter-group">
+        <label for="filter-keyword">Keyword</label>
+        <input type="text" id="filter-keyword" placeholder="Title, skill, company…" />
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-type">Job Type</label>
+        <select id="filter-type">
+          <option value="">All Types</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Contract">Contract</option>
+          <option value="Internship">Internship</option>
+          <option value="Remote">Remote</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-category">Category</label>
+        <select id="filter-category">
+          <option value="">All Categories</option>
+          <option value="Engineering">Engineering</option>
+          <option value="Design">Design</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Finance">Finance</option>
+          <option value="Sales">Sales</option>
+          <option value="HR">Human Resources</option>
+          <option value="Operations">Operations</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-location">Location</label>
+        <input type="text" id="filter-location" placeholder="City or Remote" />
+      </div>
+
+      <div class="filter-group">
+        <label>Salary Range</label>
+        <div class="salary-range">
+          <input type="number" id="filter-salary-min" placeholder="Min $" min="0" step="5000" />
+          <span>&ndash;</span>
+          <input type="number" id="filter-salary-max" placeholder="Max $" min="0" step="5000" />
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" onclick="applyFilters()">Apply Filters</button>
+      <button class="btn btn-outline btn-full mt-8" onclick="clearFilters()">Clear Filters</button>
+    </aside>
+
+    <!-- RESULTS -->
+    <section class="results-area">
+      <div class="results-bar">
+        <span id="results-count">Loading…</span>
+        <div class="sort-row">
+          <label for="sort-by">Sort by:</label>
+          <select id="sort-by" onchange="applyFilters()">
+            <option value="newest">Newest</option>
+            <option value="salary-high">Salary (High)</option>
+            <option value="salary-low">Salary (Low)</option>
+            <option value="alpha">A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="job-listings-container" class="job-list-grid"></div>
+
+      <div class="pagination" id="pagination"></div>
+    </section>
+  </main>
+
+  <!-- POST JOB CTA BANNER -->
+  <section class="post-job-banner">
+    <div class="post-job-inner">
+      <div>
+        <h3>Are you hiring?</h3>
+        <p>Post your role and reach thousands of active job seekers today.</p>
+      </div>
+      <a href="#register-modal" class="btn btn-white" id="banner-register">Post a Job Free</a>
+    </div>
+  </section>
+
+  <!-- JOB DETAIL MODAL -->
+  <div class="modal-overlay" id="job-detail-modal">
+    <div class="modal modal-wide">
+      <button class="modal-close" data-close="job-detail-modal">&times;</button>
+      <div id="job-detail-content"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-lg" onclick="applyToJob()">Apply Now</button>
+        <button class="btn btn-outline" data-close="job-detail-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal">
+      <button class="modal-close" data-close="login-modal">&times;</button>
+      <h2>Employer Login</h2>
+      <p class="modal-sub">Access your company dashboard</p>
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-email">Business Email</label>
+          <input type="email" id="login-email" placeholder="you@company.com" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <div class="form-error" id="login-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Login</button>
+      </form>
+      <p class="modal-switch">No account? <a href="#" class="switch-modal" data-from="login-modal" data-to="register-modal">Register here</a></p>
+    </div>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div class="modal-overlay" id="register-modal">
+    <div class="modal">
+      <button class="modal-close" data-close="register-modal">&times;</button>
+      <h2>Create Company Account</h2>
+      <p class="modal-sub">A business email is required to post jobs</p>
+      <form id="register-form" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="reg-company">Company Name</label>
+          <input type="text" id="reg-company" placeholder="Acme Corp" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Business Email</label>
+          <input type="email" id="reg-email" placeholder="you@company.com" required />
+          <span class="field-hint">Free email providers are not accepted.</span>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" placeholder="Min. 8 characters" minlength="8" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password2">Confirm Password</label>
+          <input type="password" id="reg-password2" placeholder="Repeat password" required />
+        </div>
+        <div class="form-error" id="register-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+      <p class="modal-switch">Already have an account? <a href="#" class="switch-modal" data-from="register-modal" data-to="login-modal">Login</a></p>
+    </div>
+  </div>
+
+  <!-- POST JOB MODAL -->
+  <div class="modal-overlay" id="post-job-modal">
+    <div class="modal modal-wide">
+      <button class="modal-close" data-close="post-job-modal">&times;</button>
+      <h2>Post a New Job</h2>
+      <p class="modal-sub">Fill in the details — your listing goes live instantly</p>
+      <form id="post-job-form" onsubmit="handlePostJob(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pj-title">Job Title</label>
+            <input type="text" id="pj-title" placeholder="e.g. Senior React Developer" required />
+          </div>
+          <div class="form-group">
+            <label for="pj-category">Category</label>
+            <select id="pj-category" required>
+              <option value="">Select…</option>
+              <option>Engineering</option>
+              <option>Design</option>
+              <option>Marketing</option>
+              <option>Finance</option>
+              <option>Sales</option>
+              <option>HR</option>
+              <option>Operations</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pj-type">Job Type</label>
+            <select id="pj-type" required>
+              <option value="">Select…</option>
+              <option>Full-time</option>
+              <option>Part-time</option>
+              <option>Contract</option>
+              <option>Internship</option>
+              <option>Remote</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pj-location">Location</label>
+            <input type="text" id="pj-location" placeholder="City, Country or Remote" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pj-salary-min">Min Salary (USD/yr)</label>
+            <input type="number" id="pj-salary-min" placeholder="50000" min="0" step="1000" />
+          </div>
+          <div class="form-group">
+            <label for="pj-salary-max">Max Salary (USD/yr)</label>
+            <input type="number" id="pj-salary-max" placeholder="80000" min="0" step="1000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="pj-description">Job Description</label>
+          <textarea id="pj-description" rows="5" placeholder="Responsibilities, requirements, benefits…" required></textarea>
+        </div>
+        <div class="form-error" id="post-job-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Publish Job</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Job<span>Board</span></a>
+        <p>Connecting talent with opportunity since 2024.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Site</h4>
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Employers</h4>
+        <a href="#register-modal" id="footer-register">Post a Job</a>
+        <a href="#login-modal" id="footer-login">Login</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2024 JobBoard. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Read URL query param on load
+    const urlParams = new URLSearchParams(window.location.search);
+    const qParam = urlParams.get('q');
+    if (qParam) {
+      document.getElementById('filter-keyword').value = qParam;
+    }
+
+    // Enter key on filters
+    ['filter-keyword','filter-location'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', e => {
+        if (e.key === 'Enter') applyFilters();
+      });
+    });
+
+    renderJobListings();
+  </script>
+</body>
+</html>
