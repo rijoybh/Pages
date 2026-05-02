@@ -222,7 +222,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <a href="index.html" class="logo">Job<span>Board</span></a>
-        <p>Connecting talent with opportunity since 2024.</p>
+        <p>Connecting talent with opportunity since 2026.</p>
       </div>
       <div class="footer-links">
         <h4>Site</h4>
@@ -236,8 +236,72 @@
         <a href="#login-modal" id="footer-login">Login</a>
       </div>
     </div>
-    <p class="footer-copy">&copy; 2024 JobBoard. All rights reserved.</p>
+    <p class="footer-copy">&copy; 2026 JobBoard. All rights reserved.</p>
   </footer>
+
+  <!-- POST JOB MODAL -->
+  <div class="modal-overlay" id="post-job-modal">
+    <div class="modal modal-wide">
+      <button class="modal-close" data-close="post-job-modal">&times;</button>
+      <h2>Post a New Job</h2>
+      <p class="modal-sub">Fill in the details — your listing goes live instantly</p>
+      <form id="post-job-form" onsubmit="handlePostJob(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pj-title">Job Title</label>
+            <input type="text" id="pj-title" placeholder="e.g. Senior React Developer" required />
+          </div>
+          <div class="form-group">
+            <label for="pj-category">Category</label>
+            <select id="pj-category" required>
+              <option value="">Select…</option>
+              <option>Engineering</option>
+              <option>Design</option>
+              <option>Marketing</option>
+              <option>Finance</option>
+              <option>Sales</option>
+              <option>HR</option>
+              <option>Operations</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pj-type">Job Type</label>
+            <select id="pj-type" required>
+              <option value="">Select…</option>
+              <option>Full-time</option>
+              <option>Part-time</option>
+              <option>Contract</option>
+              <option>Internship</option>
+              <option>Remote</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pj-location">Location</label>
+            <input type="text" id="pj-location" placeholder="City, Country or Remote" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pj-salary-min">Min Salary (USD/yr)</label>
+            <input type="number" id="pj-salary-min" placeholder="50000" min="0" step="1000" />
+          </div>
+          <div class="form-group">
+            <label for="pj-salary-max">Max Salary (USD/yr)</label>
+            <input type="number" id="pj-salary-max" placeholder="80000" min="0" step="1000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="pj-description">Job Description</label>
+          <textarea id="pj-description" rows="5" placeholder="Responsibilities, requirements, benefits…" required></textarea>
+        </div>
+        <div class="form-error" id="post-job-error"></div>
+        <button type="submit" class="btn btn-primary btn-full">Publish Job</button>
+      </form>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
