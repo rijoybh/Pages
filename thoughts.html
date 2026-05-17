@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anonymous Thoughts — Share Your Mind</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── THOUGHTS PAGE SPECIFIC ── */
+    .thoughts-hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      padding: 72px 48px 80px;
+      text-align: center;
+      color: var(--white);
+    }
+    .thoughts-hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .thoughts-hero h1 span { color: var(--accent); }
+    .thoughts-hero p {
+      font-size: 1.1rem;
+      opacity: .8;
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    /* Post form card */
+    .post-form-wrap {
+      max-width: 680px;
+      margin: -44px auto 0;
+      padding: 0 24px;
+      position: relative;
+      z-index: 10;
+    }
+    .post-form-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      padding: 32px;
+    }
+    .post-form-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gray-800);
+      margin-bottom: 20px;
+    }
+    .post-form-card .form-group { margin-bottom: 16px; }
+    .post-form-card label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      margin-bottom: 6px;
+    }
+    .post-form-card input,
+    .post-form-card textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: .95rem;
+      color: var(--gray-800);
+      background: var(--gray-50);
+      transition: border-color .2s;
+    }
+    .post-form-card input:focus,
+    .post-form-card textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--white);
+    }
+    .post-form-card textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+    .form-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .form-row .form-group { flex: 1; margin-bottom: 0; }
+    .char-count {
+      font-size: .78rem;
+      color: var(--gray-400);
+      text-align: right;
+      margin-top: 4px;
+    }
+    .char-count.warn { color: var(--danger); }
+    .form-error {
+      color: var(--danger);
+      font-size: .85rem;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+
+    /* Search + feed area */
+    .feed-section {
+      max-width: 680px;
+      margin: 40px auto 80px;
+      padding: 0 24px;
+    }
+    .search-bar-wrap {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .search-bar-wrap input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-size: .95rem;
+      background: var(--white);
+      transition: border-color .2s;
+    }
+    .search-bar-wrap input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .feed-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .feed-meta span {
+      font-size: .9rem;
+      color: var(--gray-600);
+      font-weight: 500;
+    }
+    .clear-search {
+      font-size: .85rem;
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .clear-search:hover { text-decoration: underline; }
+
+    /* Thought cards */
+    .thought-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      border-left: 4px solid transparent;
+      transition: box-shadow .2s, transform .2s;
+      animation: fadeIn .35s ease;
+    }
+    .thought-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .thought-card.new-entry { border-left-color: var(--accent); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .thought-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .thought-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .thought-meta { flex: 1; }
+    .thought-meta .author {
+      font-weight: 700;
+      font-size: .95rem;
+      color: var(--gray-800);
+    }
+    .thought-meta .date {
+      font-size: .8rem;
+      color: var(--gray-400);
+    }
+    .thought-message {
+      font-size: .98rem;
+      color: var(--gray-600);
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Empty / loading states */
+    .feed-empty {
+      text-align: center;
+      padding: 64px 20px;
+      color: var(--gray-400);
+    }
+    .feed-empty .icon { font-size: 3rem; margin-bottom: 12px; }
+    .feed-empty p { font-size: 1rem; color: var(--gray-600); }
+    .feed-empty small { font-size: .85rem; color: var(--gray-400); }
+
+    .feed-loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--gray-400);
+      font-size: .95rem;
+    }
+
+    @media (max-width: 600px) {
+      .thoughts-hero { padding: 56px 24px 72px; }
+      .thoughts-hero h1 { font-size: 2rem; }
+      .post-form-card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="navbar">
+    <a href="index.html" class="logo">Job<span>Board</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Job Listings</a>
+      <a href="thoughts.html" class="active">Thoughts</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#" class="btn btn-outline" id="open-register">Post a Job</a>
+      <a href="#" class="btn btn-primary" id="open-login">Login</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="jobs.html">Job Listings</a>
+    <a href="thoughts.html">Thoughts</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="#" id="mob-register">Post a Job</a>
+    <a href="#" id="mob-login">Login</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="thoughts-hero">
+    <h1>Share Your <span>Thoughts</span></h1>
+    <p>Post your ideas anonymously. No account needed — just a name and your words.</p>
+  </section>
+
+  <!-- POST FORM -->
+  <div class="post-form-wrap">
+    <div class="post-form-card">
+      <h2>Post a thought</h2>
+      <form id="thought-form" onsubmit="submitThought(event)">
+        <div class="form-group">
+          <label for="thought-name">Your name <span style="color:var(--gray-400);font-weight:400">(shown publicly, no account needed)</span></label>
+          <input type="text" id="thought-name" placeholder="e.g. Alex or Anonymous" maxlength="50" required />
+        </div>
+        <div class="form-group">
+          <label for="thought-message">Your thought</label>
+          <textarea id="thought-message" placeholder="What's on your mind?" maxlength="1000" required></textarea>
+          <div class="char-count" id="char-count">0 / 1000</div>
+        </div>
+        <div class="form-error" id="thought-error"></div>
+        <button type="submit" class="btn btn-primary" id="thought-submit">Post Thought</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FEED -->
+  <section class="feed-section">
+    <div class="search-bar-wrap">
+      <input type="text" id="search-input" placeholder="Search thoughts by name or keyword…" oninput="onSearchInput()" />
+    </div>
+    <div class="feed-meta">
+      <span id="feed-count"></span>
+      <span class="clear-search" id="clear-search" style="display:none" onclick="clearSearch()">Clear search</span>
+    </div>
+    <div id="thoughts-feed"><div class="feed-loading">Loading thoughts…</div></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Job<span>Board</span></a>
+        <p>Connecting talent with opportunity since 2024.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Site</h4>
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="thoughts.html">Thoughts</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2024 JobBoard. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const AVATAR_COLORS = [
+      '#4f46e5','#10b981','#f59e0b','#ef4444',
+      '#8b5cf6','#06b6d4','#f97316','#ec4899','#14b8a6','#6366f1'
+    ];
+
+    function avatarColor(name) {
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+    }
+
+    function initials(name) {
+      return name.trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    }
+
+    function timeAgoFull(iso) {
+      const diff = Math.floor((Date.now() - new Date(iso)) / 1000);
+      if (diff < 60) return 'just now';
+      if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+      if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+      if (diff < 604800) return Math.floor(diff / 86400) + 'd ago';
+      return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function buildThoughtCard(t, isNew = false) {
+      const color = avatarColor(t.name);
+      const esc = s => String(s)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;');
+      return `
+        <div class="thought-card${isNew ? ' new-entry' : ''}">
+          <div class="thought-header">
+            <div class="thought-avatar" style="background:${color}">${esc(initials(t.name))}</div>
+            <div class="thought-meta">
+              <div class="author">${esc(t.name)}</div>
+              <div class="date">${timeAgoFull(t.postedAt)}</div>
+            </div>
+          </div>
+          <div class="thought-message">${esc(t.message)}</div>
+        </div>`;
+    }
+
+    let allThoughts = [];
+    let searchQuery = '';
+    let searchTimer = null;
+
+    async function loadThoughts(q = '') {
+      const feed = document.getElementById('thoughts-feed');
+      const url = '/api/thoughts' + (q ? '?q=' + encodeURIComponent(q) : '');
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Server error');
+        const thoughts = await res.json();
+        renderFeed(thoughts, q);
+        if (!q) allThoughts = thoughts;
+      } catch {
+        feed.innerHTML = `<div class="feed-empty"><div class="icon">&#9888;</div><p>Could not load thoughts.</p><small>Make sure the server is running.</small></div>`;
+      }
+    }
+
+    function renderFeed(thoughts, q) {
+      const feed = document.getElementById('thoughts-feed');
+      const countEl = document.getElementById('feed-count');
+      countEl.textContent = thoughts.length === 0
+        ? (q ? 'No results' : 'No thoughts yet — be the first!')
+        : `${thoughts.length} thought${thoughts.length !== 1 ? 's' : ''}${q ? ' found' : ''}`;
+
+      if (thoughts.length === 0) {
+        feed.innerHTML = `<div class="feed-empty">
+          <div class="icon">${q ? '&#128269;' : '&#128173;'}</div>
+          <p>${q ? 'No thoughts match your search.' : 'No thoughts yet.'}</p>
+          <small>${q ? 'Try a different keyword.' : 'Post the first thought above!'}</small>
+        </div>`;
+        return;
+      }
+      feed.innerHTML = thoughts.map(t => buildThoughtCard(t)).join('');
+    }
+
+    function onSearchInput() {
+      const val = document.getElementById('search-input').value.trim();
+      searchQuery = val;
+      document.getElementById('clear-search').style.display = val ? 'inline' : 'none';
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => loadThoughts(val), 280);
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      searchQuery = '';
+      document.getElementById('clear-search').style.display = 'none';
+      renderFeed(allThoughts, '');
+    }
+
+    // Character counter
+    document.getElementById('thought-message').addEventListener('input', function() {
+      const len = this.value.length;
+      const el = document.getElementById('char-count');
+      el.textContent = len + ' / 1000';
+      el.classList.toggle('warn', len > 900);
+    });
+
+    async function submitThought(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('thought-error');
+      const btn   = document.getElementById('thought-submit');
+      errEl.textContent = '';
+
+      const name    = document.getElementById('thought-name').value.trim();
+      const message = document.getElementById('thought-message').value.trim();
+
+      if (!name || !message) {
+        errEl.textContent = 'Please fill in both fields.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Posting…';
+
+      try {
+        const res = await fetch('/api/thoughts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, message })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data.error || 'Something went wrong.';
+          return;
+        }
+        document.getElementById('thought-form').reset();
+        document.getElementById('char-count').textContent = '0 / 1000';
+        document.getElementById('char-count').classList.remove('warn');
+        showToast('Thought posted!', 'success');
+
+        // Prepend the new card to the feed
+        allThoughts.unshift(data);
+        const feed = document.getElementById('thoughts-feed');
+        const newCard = document.createElement('div');
+        newCard.innerHTML = buildThoughtCard(data, true);
+        const firstChild = newCard.firstElementChild;
+        if (feed.querySelector('.feed-empty')) {
+          feed.innerHTML = '';
+        }
+        feed.prepend(firstChild);
+
+        const countEl = document.getElementById('feed-count');
+        countEl.textContent = `${allThoughts.length} thought${allThoughts.length !== 1 ? 's' : ''}`;
+      } catch {
+        errEl.textContent = 'Network error. Is the server running?';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Post Thought';
+      }
+    }
+
+    loadThoughts();
+  </script>
+</body>
+</html>
