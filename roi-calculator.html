@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROI Calculator — Cost of Manual Guard Operations | GuardsPro</title>
+  <meta name="description" content="Calculate how much money you're wasting on manual guard management admin work every month. See your real dollar savings with GuardsPro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #1E3366;
+      --navy-dark:   #152549;
+      --navy-light:  #2a4480;
+      --orange:      #F47B20;
+      --orange-dark: #d96a12;
+      --orange-light:#fff3e8;
+      --orange-pale: #fef9f4;
+      --green:       #1aaf5d;
+      --green-light: #e8faf2;
+      --bg:          #f4f6fb;
+      --white:       #ffffff;
+      --text-dark:   #111827;
+      --text-mid:    #374151;
+      --text-soft:   #6b7280;
+      --border:      #e5e7eb;
+      --shadow-sm:   0 1px 3px rgba(0,0,0,.08);
+      --shadow-md:   0 4px 16px rgba(0,0,0,.10);
+      --shadow-lg:   0 12px 40px rgba(0,0,0,.13);
+      --radius:      14px;
+      --radius-sm:   8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ─────────────────────────────────────────── */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-shield {
+      width: 38px;
+      height: 38px;
+      background: var(--orange);
+      clip-path: polygon(50% 0%, 100% 15%, 100% 60%, 50% 100%, 0% 60%, 0% 15%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-shield svg { width: 20px; height: 20px; fill: white; }
+    .logo-text {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+    }
+    .header-cta:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-light) 100%);
+      color: white;
+      padding: 72px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(244,123,32,.2);
+      border: 1px solid rgba(244,123,32,.4);
+      color: #ffb86b;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 900;
+      line-height: 1.1;
+      max-width: 760px;
+      margin: 0 auto 20px;
+      letter-spacing: -1px;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p {
+      font-size: clamp(15px, 2vw, 19px);
+      color: rgba(255,255,255,.75);
+      max-width: 580px;
+      margin: 0 auto 12px;
+      line-height: 1.6;
+    }
+    .hero-sub {
+      font-size: 13px !important;
+      color: rgba(255,255,255,.45) !important;
+    }
+    .hero-scroll {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: rgba(255,255,255,.5);
+      font-size: 13px;
+    }
+    .hero-scroll svg { animation: bounce 2s infinite; }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(5px); }
+    }
+
+    /* ── MAIN LAYOUT ─────────────────────────────────────── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── CARD ────────────────────────────────────────────── */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .card-header {
+      background: var(--navy);
+      padding: 22px 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-header-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-header-icon svg { width: 20px; height: 20px; fill: white; }
+    .card-header h2 {
+      color: white;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .card-header p {
+      color: rgba(255,255,255,.6);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .card-body { padding: 28px; }
+
+    /* ── INPUTS ──────────────────────────────────────────── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--orange);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--orange);
+      opacity: .25;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+    .field label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin-bottom: 8px;
+    }
+    .field label .hint {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-soft);
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+    .input-prefix, .input-suffix {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+    .input-prefix { left: 14px; }
+    .input-suffix { right: 14px; }
+
+    input[type="number"], input[type="range"] {
+      width: 100%;
+      font-family: inherit;
+    }
+    input[type="number"] {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: border-color .2s, box-shadow .2s;
+      -moz-appearance: textfield;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(30,51,102,.1);
+      background: white;
+    }
+    input[type="number"].has-prefix  { padding-left: 30px; }
+    input[type="number"].has-suffix  { padding-right: 60px; }
+
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid white;
+      box-shadow: 0 2px 6px rgba(30,51,102,.35);
+      cursor: grab;
+    }
+    input[type="range"]::-webkit-slider-thumb:active { cursor: grabbing; }
+    input[type="range"]:focus { outline: none; }
+    .slider-val {
+      min-width: 46px;
+      text-align: right;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .divider { height: 1px; background: var(--border); margin: 22px 0; }
+
+    /* ── RESULTS ─────────────────────────────────────────── */
+    .results-card .card-header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy-light));
+    }
+
+    .metric {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1.5px solid transparent;
+      transition: border-color .3s, transform .2s;
+    }
+    .metric:hover { border-color: var(--border); transform: translateX(3px); }
+    .metric-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-mid);
+      flex: 1;
+    }
+    .metric-label small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+    .metric-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .metric-value.big { font-size: 26px; }
+
+    /* Savings highlight */
+    .savings-banner {
+      background: linear-gradient(135deg, var(--green-light), #d1fae5);
+      border: 2px solid var(--green);
+      border-radius: var(--radius-sm);
+      padding: 22px 24px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .savings-banner .label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #065f46;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      margin-bottom: 6px;
+    }
+    .savings-banner .amount {
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 900;
+      color: var(--green);
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    .savings-banner .per-year {
+      font-size: 14px;
+      font-weight: 600;
+      color: #065f46;
+      margin-top: 6px;
+      opacity: .8;
+    }
+
+    /* Cost pill */
+    .cost-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--orange-light);
+      border: 1.5px solid #f9c98a;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange-dark);
+    }
+
+    /* ── CTA SECTION ─────────────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      text-align: center;
+      margin-top: 40px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      background: var(--orange);
+      opacity: .08;
+      border-radius: 50%;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 300px; height: 300px;
+      background: var(--orange);
+      opacity: .05;
+      border-radius: 50%;
+    }
+    .cta-section h2 {
+      color: white;
+      font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 900;
+      margin-bottom: 12px;
+      letter-spacing: -.5px;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-section h2 span { color: var(--orange); }
+    .cta-section p {
+      color: rgba(255,255,255,.65);
+      font-size: 15px;
+      max-width: 480px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--orange);
+      color: white;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 16px 36px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      letter-spacing: .2px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 20px rgba(244,123,32,.4);
+    }
+    .cta-btn:hover {
+      background: var(--orange-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(244,123,32,.5);
+    }
+    .cta-btn:active { transform: translateY(0); }
+    .cta-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .cta-note {
+      color: rgba(255,255,255,.4);
+      font-size: 12px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .cta-note span { color: rgba(255,255,255,.6); font-weight: 600; }
+
+    /* ── TRUST BAR ───────────────────────────────────────── */
+    .trust-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px 40px;
+      margin-top: 48px;
+      padding: 28px 24px;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-mid);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .trust-item svg { width: 18px; height: 18px; fill: var(--green); flex-shrink: 0; }
+
+    /* ── ZERO STATE ──────────────────────────────────────── */
+    .zero-state {
+      text-align: center;
+      padding: 32px 20px;
+      opacity: .6;
+    }
+    .zero-state svg { width: 48px; height: 48px; fill: var(--text-soft); margin-bottom: 12px; }
+    .zero-state p { font-size: 14px; color: var(--text-soft); }
+
+    /* ── ANIMATE NUMBERS ─────────────────────────────────── */
+    .animating { animation: pop .3s ease-out; }
+    @keyframes pop {
+      0%   { transform: scale(0.92); opacity: 0.5; }
+      60%  { transform: scale(1.04); }
+      100% { transform: scale(1);    opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .card-body { padding: 20px 18px; }
+      .cta-section { padding: 32px 20px; }
+      .hero { padding: 52px 20px 60px; }
+      .header-inner { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ────────────────────────────────────────────── -->
+<header>
+  <div class="header-inner">
+    <a href="https://www.guardspro.com/" class="logo" target="_blank" rel="noopener">
+      <div class="logo-shield">
+        <svg viewBox="0 0 20 20"><path d="M10 1L3 4v5c0 4.4 3 8.5 7 9.5 4-1 7-5.1 7-9.5V4L10 1zm-1.5 11.3L5.8 9.6l1.1-1.1 1.6 1.6 4.2-4.2 1.1 1.1-5.3 5.3z"/></svg>
+      </div>
+      <span class="logo-text">GuardsPro</span>
+    </a>
+    <a href="https://app.guardspro.com/signup" class="header-cta" target="_blank" rel="noopener">
+      Start Free Trial
+    </a>
+  </div>
+</header>
+
+<!-- ── HERO ──────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-badge">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="6"/></svg>
+    Free ROI Calculator
+  </div>
+  <h1>How Much Is Your <span>Manual Admin Work</span> Actually Costing You?</h1>
+  <p>Fill in your numbers below and see the real dollar cost of running guard operations the old way — in seconds.</p>
+  <p class="hero-sub">Takes 30 seconds · No email required · Instant results</p>
+  <div class="hero-scroll">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 9.5L2 4.5h10L7 9.5z"/></svg>
+    Enter your details below
+  </div>
+</section>
+
+<!-- ── MAIN ───────────────────────────────────────────────── -->
+<main>
+  <div class="calc-grid">
+
+    <!-- LEFT: INPUTS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+        </div>
+        <div>
+          <h2>Your Operation Details</h2>
+          <p>Adjust the sliders or type your values</p>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <div class="section-label">Weekly Admin Hours</div>
+
+        <div class="field">
+          <label>
+            Manual scheduling
+            <span class="hint">hrs/week</span>
+          </label>
+          <div class="slider-wrap">
+            <input type="range" id="sl-scheduling" min="0" max="20" step="0.5" value="5" />
+            <span class="slider-val" id="sv-scheduling">5</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>
+            Report processing
+            <span class="hint">hrs/week</span>
+          </label>
+          <div class="slider-wrap">
+            <input type="range" id="sl-reports" min="0" max="20" step="0.5" value="4" />
+            <span class="slider-val" id="sv-reports">4</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>
+            Chasing check-ins &amp; attendance
+            <span class="hint">hrs/week</span>
+          </label>
+          <div class="slider-wrap">
+            <input type="range" id="sl-checkins" min="0" max="20" step="0.5" value="3" />
+            <span class="slider-val" id="sv-checkins">3</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>
+            Payroll processing
+            <span class="hint">hrs/week</span>
+          </label>
+          <div class="slider-wrap">
+            <input type="range" id="sl-payroll" min="0" max="20" step="0.5" value="3" />
+            <span class="slider-val" id="sv-payroll">3</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="section-label">Business Details</div>
+
+        <div class="field">
+          <label>
+            Your hourly rate
+            <span class="hint">owner / manager</span>
+          </label>
+          <div class="input-wrap">
+            <span class="input-prefix">$</span>
+            <input type="number" id="inp-rate" class="has-prefix has-suffix" min="10" max="500" value="50" placeholder="50" />
+            <span class="input-suffix">/hr</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>
+            Number of guards managed
+            <span class="hint">total headcount</span>
+          </label>
+          <div class="input-wrap">
+            <input type="number" id="inp-guards" min="1" max="5000" value="25" placeholder="25" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT: RESULTS -->
+    <div class="card results-card" id="results-card">
+      <div class="card-header">
+        <div class="card-header-icon">
+          <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        </div>
+        <div>
+          <h2>Your Real Dollar Cost</h2>
+          <p>Live results — updates as you type</p>
+        </div>
+      </div>
+      <div class="card-body" id="results-body">
+
+        <!-- Zero state (hidden when values entered) -->
+        <div class="zero-state" id="zero-state" style="display:none">
+          <svg viewBox="0 0 24 24"><path d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"/></svg>
+          <p>Adjust sliders to see your results</p>
+        </div>
+
+        <!-- Results (visible by default) -->
+        <div id="results-content">
+
+          <div class="metric">
+            <div class="metric-label">
+              Total admin hours/week
+              <small>All manual tasks combined</small>
+            </div>
+            <div class="metric-value" id="r-hours-week">—</div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">
+              Hours lost per month
+              <small>hrs/week × 4.33 weeks</small>
+            </div>
+            <div class="metric-value big" id="r-hours-month">—</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="metric">
+            <div class="metric-label">
+              Monthly cost of admin time
+              <small>Hours × your hourly rate</small>
+            </div>
+            <div class="metric-value big" id="r-cost-month">—</div>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label">
+              Annual cost of wasted admin
+              <small>Monthly × 12</small>
+            </div>
+            <div class="metric-value" id="r-cost-year">—</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="metric">
+            <div class="metric-label">
+              GuardsPro cost/month
+              <small id="guards-label">25 guards × $5/guard</small>
+            </div>
+            <span class="cost-pill" id="r-gp-cost">—</span>
+          </div>
+
+          <div class="savings-banner" id="savings-banner">
+            <div class="label">You'd save every month by switching</div>
+            <div class="amount" id="r-savings">—</div>
+            <div class="per-year" id="r-savings-year">— per year back in your pocket</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /calc-grid -->
+
+  <!-- ── CTA ─────────────────────────────────────────────── -->
+  <div class="cta-section">
+    <h2>Stop Bleeding <span id="cta-amount">Thousands</span> Every Month</h2>
+    <p>Join thousands of security companies who've reclaimed their time — and their profits — with GuardsPro.</p>
+    <a href="https://app.guardspro.com/signup" class="cta-btn" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14l-4-4 1.41-1.41L11 13.17l6.59-6.59L19 8l-8 8z"/></svg>
+      Start Your Free 30-Day Trial
+    </a>
+    <p class="cta-note"><span>No credit card required.</span> Cancel anytime. Set up in under 10 minutes.</p>
+  </div>
+
+  <!-- ── TRUST BAR ─────────────────────────────────────────── -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      No credit card needed
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      30-day free trial
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      Setup in under 10 minutes
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      Only $5 per guard / month
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      Dedicated onboarding support
+    </div>
+  </div>
+
+</main>
+
+<!-- ── SCRIPT ──────────────────────────────────────────────── -->
+<script>
+  const sliders = [
+    { slider: 'sl-scheduling', val: 'sv-scheduling' },
+    { slider: 'sl-reports',    val: 'sv-reports'    },
+    { slider: 'sl-checkins',   val: 'sv-checkins'   },
+    { slider: 'sl-payroll',    val: 'sv-payroll'    },
+  ];
+
+  function fmt(n, decimals = 0) {
+    return n.toLocaleString('en-US', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  }
+  function fmtMoney(n) {
+    if (n >= 1000) {
+      return '$' + (n / 1000).toLocaleString('en-US', { minimumFractionDigits: n % 1000 === 0 ? 0 : 1, maximumFractionDigits: 1 }) + 'k';
+    }
+    return '$' + fmt(n);
+  }
+  function animateEl(id) {
+    const el = document.getElementById(id);
+    el.classList.remove('animating');
+    void el.offsetWidth;
+    el.classList.add('animating');
+  }
+
+  // Wire up sliders
+  sliders.forEach(({ slider, val }) => {
+    const slEl = document.getElementById(slider);
+    const valEl = document.getElementById(val);
+    function update() {
+      valEl.textContent = parseFloat(slEl.value) % 1 === 0
+        ? slEl.value
+        : parseFloat(slEl.value).toFixed(1);
+      calculate();
+    }
+    slEl.addEventListener('input', update);
+    update();
+  });
+
+  // Wire up number inputs
+  document.getElementById('inp-rate').addEventListener('input', calculate);
+  document.getElementById('inp-guards').addEventListener('input', calculate);
+
+  function getVal(id) { return parseFloat(document.getElementById(id).value) || 0; }
+
+  function calculate() {
+    const scheduling = getVal('sl-scheduling');
+    const reports    = getVal('sl-reports');
+    const checkins   = getVal('sl-checkins');
+    const payroll    = getVal('sl-payroll');
+    const rate       = getVal('inp-rate');
+    const guards     = Math.max(1, Math.round(getVal('inp-guards')));
+
+    const totalHrsWeek  = scheduling + reports + checkins + payroll;
+    const totalHrsMo    = totalHrsWeek * 4.33;
+    const costMo        = totalHrsMo * rate;
+    const costYr        = costMo * 12;
+    const gpCostMo      = guards * 5;
+    const savings       = Math.max(0, costMo - gpCostMo);
+    const savingsYr     = savings * 12;
+
+    // Update slider fills dynamically
+    sliders.forEach(({ slider }) => {
+      const el = document.getElementById(slider);
+      const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+      el.style.background = `linear-gradient(to right, #1E3366 ${pct}%, #e5e7eb ${pct}%)`;
+    });
+
+    // Display
+    set('r-hours-week',  fmt(totalHrsWeek, 1) + ' hrs');
+    set('r-hours-month', fmt(totalHrsMo, 0) + ' hrs');
+    set('r-cost-month',  '$' + fmt(costMo));
+    set('r-cost-year',   '$' + fmt(costYr));
+    set('r-savings',     fmtMoney(savings));
+    set('r-savings-year', '$' + fmt(savingsYr) + ' per year back in your pocket');
+
+    const gpEl = document.getElementById('r-gp-cost');
+    gpEl.textContent = '$' + fmt(gpCostMo) + '/mo';
+
+    document.getElementById('guards-label').textContent =
+      fmt(guards) + ' guard' + (guards === 1 ? '' : 's') + ' × $5/guard';
+
+    // CTA headline amount
+    const ctaEl = document.getElementById('cta-amount');
+    ctaEl.textContent = savings >= 1000
+      ? fmtMoney(savings) + '/Month'
+      : savings > 0
+        ? '$' + fmt(savings) + '/Month'
+        : 'Hours Every Month';
+
+    // Colour the savings banner based on magnitude
+    const banner = document.getElementById('savings-banner');
+    if (savings > 5000) {
+      banner.style.background = 'linear-gradient(135deg, #ecfdf5, #d1fae5)';
+    } else if (savings > 1000) {
+      banner.style.background = 'linear-gradient(135deg, #f0fdf4, #dcfce7)';
+    } else {
+      banner.style.background = 'linear-gradient(135deg, var(--green-light), #d1fae5)';
+    }
+  }
+
+  function set(id, val) {
+    const el = document.getElementById(id);
+    if (el.textContent !== val) {
+      el.textContent = val;
+      animateEl(id);
+    }
+  }
+
+  // Run on load
+  calculate();
+</script>
+</body>
+</html>
